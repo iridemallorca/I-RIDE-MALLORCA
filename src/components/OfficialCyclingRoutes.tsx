@@ -60,11 +60,13 @@ export default function OfficialCyclingRoutes() {
         </div>
       </article>)}
     </div>
-    <section className="mt-10 rounded-2xl border bg-white p-6">
-      <h2 className="text-xl font-bold">Route data &amp; downloads</h2>
-      <p className="mt-3 leading-relaxed text-neutral-700">The published distances and accumulated ascent come from the Consell de Mallorca’s <a href={officialPlan} className="text-red-700 underline">Pla de Vies Ciclistes</a>, rather than the external files. GPX reconstructions can differ from the signposted itinerary. Individual track archives are supplied by <a className="text-red-700 underline" href={trackDirectory}>MallorcaBike</a>; direct GPX files are linked from <a href="https://mallorcavelo.com/" className="text-red-700 underline">MallorcaVelo</a>. Files are hosted by their respective providers, not by I Ride Mallorca.</p>
-      <p className="mt-3 leading-relaxed text-neutral-700">Compare your downloaded track with the official map before riding. Check current road access, seasonal restrictions (particularly Cap de Formentor), traffic and weather. GPX files do not establish current road access or safety.</p>
-      <a className="mt-4 inline-block font-semibold text-red-700 hover:underline" href="/routes/">Explore our Iconic Routes →</a>
+    <section className="mt-10 flex justify-center rounded-2xl border border-red-100 bg-red-50 p-5 sm:p-7">
+      <a className="inline-flex w-full items-center justify-center gap-3 rounded-xl bg-red-700 px-6 py-4 text-center text-lg font-bold text-white shadow-sm transition-colors hover:bg-red-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700 sm:w-auto sm:px-10" href="/routes/">Explore our Iconic Routes <ArrowUpRight className="h-5 w-5 shrink-0" aria-hidden="true" /></a>
+    </section>
+    <section className="mt-5 rounded-xl border border-neutral-200 bg-white/70 px-4 py-3 text-xs leading-relaxed text-neutral-600">
+      <h2 className="text-sm font-semibold text-neutral-700">Route data &amp; downloads</h2>
+      <p className="mt-1.5">The published distances and accumulated ascent come from the Consell de Mallorca’s <a href={officialPlan} className="text-red-700 underline">Pla de Vies Ciclistes</a>, rather than the external files. GPX reconstructions can differ from the signposted itinerary. Individual track archives are supplied by <a className="text-red-700 underline" href={trackDirectory}>MallorcaBike</a>; direct GPX files are linked from <a href="https://mallorcavelo.com/" className="text-red-700 underline">MallorcaVelo</a>. Files are hosted by their respective providers, not by I Ride Mallorca.</p>
+      <p className="mt-1.5">Compare your downloaded track with the official map before riding. Check current road access, seasonal restrictions (particularly Cap de Formentor), traffic and weather. GPX files do not establish current road access or safety.</p>
     </section>
   </>;
 }
