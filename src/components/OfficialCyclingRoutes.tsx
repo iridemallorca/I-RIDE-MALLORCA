@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import OfficialNetworkMap from './OfficialNetworkMap';
 import { Bike, Download, Mountain, Map, ArrowUpRight } from 'lucide-react';
 import { cyclingGuidePath } from '@/data/cycling-guide';
 import { officialRoutes, officialPlan, officialMap, trackDirectory, regions, grades } from '@/data/official-cycling-routes';
@@ -20,6 +21,17 @@ export default function OfficialCyclingRoutes() {
       <a href={officialMap} className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800"><Map className="h-4 w-4" aria-hidden="true" /> Official network map (PDF)</a>
       <a href={officialPlan} className="inline-flex items-center gap-2 rounded-xl border bg-white px-5 py-3 font-semibold hover:border-red-600">Official cycling plan <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
     </div>
+    <OfficialNetworkMap />
+    <section className="mt-8 rounded-2xl border bg-white p-4 shadow-sm md:p-6" aria-labelledby="difficulty-ranking">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div><h2 id="difficulty-ranking" className="text-2xl font-bold">All 16 routes ranked by difficulty</h2><p className="mt-1 text-sm text-neutral-600">Official difficulty colours; ascending elevation gain within each group.</p></div>
+        <a href="/cycling-guide/difficulty-ranking.svg" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold hover:border-red-600"><ArrowUpRight className="h-4 w-4" aria-hidden="true" /> Open full-size graphic</a>
+      </div>
+      <a href="/cycling-guide/difficulty-ranking.svg" target="_blank" rel="noopener noreferrer" className="mt-4 block rounded-xl border bg-white">
+        <img src="/cycling-guide/difficulty-ranking.svg" alt="All 16 routes ranked by official difficulty and ascending ascent within each category. Distance and ascent are listed for every route." width="1000" height="1116" loading="lazy" className="mx-auto h-auto w-full max-w-[850px]" />
+      </a>
+      <p className="mt-3 text-xs text-neutral-600">Ranking within each colour is editorial; distance, gradients and riding conditions also affect difficulty.</p>
+    </section>
     <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {Object.entries(grades).map(([key, value]) => <button key={key} onClick={() => setGrade(grade === key ? '' : key)} aria-pressed={grade === key} className={'rounded-xl border bg-white p-4 text-left shadow-sm hover:border-red-600 ' + (grade === key ? 'ring-2 ring-red-600' : '')}><span className={'inline-block rounded-full px-3 py-1 text-xs font-semibold ' + value.style}>{value.label}</span><span className="mt-2 block font-semibold">{value.theme}</span></button>)}
     </div>

@@ -33,6 +33,10 @@ const official=await readFile('dist/cycling-guide/official-cycling-routes/index.
 for(const region of ['a','c','m','p']) for(const grade of [1,2,3,4]) assert.ok(official.includes('id="'+region+grade+'"'), 'Missing official route '+region+grade);
 assert.equal((official.match(/GPS track archive \(ZIP\)/g)||[]).length,16);
 assert.equal((official.match(/GPX \(external source\)/g)||[]).length,8);
+assert.ok(official.includes('difficulty-ranking.svg'), 'Missing difficulty infographic');
+assert.ok(official.includes('Complete cycling network map'), 'Missing official map section');
+const rankSvg=await readFile('dist/cycling-guide/difficulty-ranking.svg','utf8');
+for (const region of ['A','C','M','P']) for (const grade of [1,2,3,4]) assert.ok(rankSvg.includes('>'+region+grade+'<'), 'Ranking graphic missing '+region+grade);
 const coll=await readFile('dist/routes/coll-de-soller/index.html','utf8');assert.ok(coll.includes('21.4 km'));assert.ok(coll.includes('Approximately 534 m'));assert.ok(coll.includes('Tomvan on Wikiloc'));assert.ok(!coll.includes('Do not use it for turn-by-turn navigation'));
 const home=await readFile('dist/index.html','utf8');for(const slug of ['sa-calobra','cap-de-formentor','puig-major','coll-de-soller','andratx-pollenca','calvia-loop'])assert.ok(home.includes(`/routes/${slug}/`));
 for(const slug of ['sunset','pink','white'])assert.ok(home.includes(`/jerseys/${slug}/`));

@@ -9,6 +9,12 @@
   force = true
 
 [[redirects]]
+  from = "/cycling-guide/official-network-map.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/6_rutes_ciclistes_A1.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404
