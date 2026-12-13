@@ -15,6 +15,108 @@
   force = true
 
 [[redirects]]
+  from = "/cycling-guide/official-regions.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/1_Documentacio/Pla_de_Vies_.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-a1.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/7_ruta_ciclista_A1.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-a2.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/8_ruta_ciclista_A2.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-a3.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/9_ruta_ciclista_A3.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-a4.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/10_ruta_ciclista_A4.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-c1.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/11_ruta_ciclista_C1.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-c2.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/12_ruta_ciclista_C2.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-c3.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/13_ruta_ciclista_C3.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-c4.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/14_ruta_ciclista_C4.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-m1.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/15_ruta_ciclista_M1.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-m2.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/16_ruta_ciclista_M2.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-m3.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/17_ruta_ciclista_M3.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-m4.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/18_ruta_ciclista_M4.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-p1.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/19_ruta_ciclista_P1.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-p2.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/20_ruta_ciclista_P2.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-p3.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/21_ruta_ciclista_P3.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/official-map-p4.pdf"
+  to = "https://www.conselldemallorca.es/media/planificacioterritorial/20180228_PVC/2_Cartografia/22_ruta_ciclista_P4.pdf"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404

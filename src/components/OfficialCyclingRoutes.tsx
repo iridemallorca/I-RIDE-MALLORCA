@@ -11,6 +11,8 @@ export default function OfficialCyclingRoutes() {
   const [query, setQuery] = useState('');
   const [region, setRegion] = useState('');
   const [grade, setGrade] = useState('');
+  const [mapSelection, setMapSelection] = useState('all');
+  const showOnMap = (code: string) => { setMapSelection(code); document.getElementById('network-map')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
   const matches = officialRoutes.filter(route => (!region || route.region === region) && (!grade || route.grade === grade) && normalize(route.code + ' ' + route.name + ' ' + route.description).includes(normalize(query.trim())));
   return <>
     <nav aria-label="Breadcrumb" className="mb-6 text-sm text-neutral-600"><a href="/" className="hover:underline">Home</a> / <a className="hover:underline" href={cyclingGuidePath}>Cycling Guide</a> / <span aria-current="page">Official Cycling Routes</span></nav>
@@ -21,7 +23,7 @@ export default function OfficialCyclingRoutes() {
       <a href={officialMap} className="inline-flex items-center gap-2 rounded-xl bg-red-700 px-5 py-3 font-semibold text-white hover:bg-red-800"><Map className="h-4 w-4" aria-hidden="true" /> Official network map (PDF)</a>
       <a href={officialPlan} className="inline-flex items-center gap-2 rounded-xl border bg-white px-5 py-3 font-semibold hover:border-red-600">Official cycling plan <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
     </div>
-    <OfficialNetworkMap />
+    <OfficialNetworkMap selection={mapSelection} onSelectionChange={setMapSelection} />
     <section className="mt-8 rounded-2xl border bg-white p-4 shadow-sm md:p-6" aria-labelledby="difficulty-ranking">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h2 id="difficulty-ranking" className="text-2xl font-bold">All 16 routes ranked by difficulty</h2><p className="mt-1 text-sm text-neutral-600">Official difficulty colours; ascending elevation gain within each group.</p></div>
@@ -38,7 +40,7 @@ export default function OfficialCyclingRoutes() {
     <p className="mt-3 text-sm text-neutral-600">Difficulty colours are relative to the official itinerary network; even green routes can be long and hilly.</p>
     <div className="mt-8 grid gap-3 sm:grid-cols-3">
       <label className="text-sm font-medium">Search routes<input type="search" className={field} value={query} onChange={e => setQuery(e.target.value)} placeholder="e.g. A2 or Formentor" /></label>
-      <label className="text-sm font-medium">Riding area<select value={region} onChange={e => setRegion(e.target.value)} className={field}><option value="">All areas</option>{Object.entries(regions).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
+      <label className="text-sm font-medium">Riding area<select value={region} onChange={e => { setRegion(e.target.value); setMapSelection(e.target.value || 'all'); }} className={field}><option value="">All areas</option>{Object.entries(regions).map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select></label>
       <label className="text-sm font-medium">Difficulty<select value={grade} onChange={e => setGrade(e.target.value)} className={field}><option value="">All levels</option>{Object.entries(grades).map(([key, value]) => <option key={key} value={key}>{value.label}</option>)}</select></label>
     </div>
     <p role="status" className="mt-5 text-sm text-neutral-600">{matches.length} of {officialRoutes.length} routes</p>
@@ -51,6 +53,7 @@ export default function OfficialCyclingRoutes() {
         <dl className="mt-4 grid grid-cols-2 gap-2 rounded-xl bg-neutral-50 p-3"><div><dt className="flex items-center gap-1 text-xs text-neutral-600"><Bike className="h-4 w-4" aria-hidden="true" /> Distance</dt><dd className="mt-1 font-bold">{route.distance.toLocaleString('en-GB')} km</dd></div><div><dt className="flex items-center gap-1 text-xs text-neutral-600"><Mountain className="h-4 w-4" aria-hidden="true" /> Ascent</dt><dd className="mt-1 font-bold">+{route.ascent.toLocaleString('en-GB')} m</dd></div></dl>
         <p className="mb-4 mt-4 leading-relaxed text-neutral-700">{route.description}</p>
         <div className="mt-auto space-y-2">
+          <button type="button" onClick={() => showOnMap(route.code)} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-700 px-3 py-2.5 text-sm font-semibold text-red-700 hover:bg-red-50"><Map className="h-4 w-4" aria-hidden="true" /> Show on map</button>
           {route.gpx && <a href={route.gpx} className="flex items-center justify-center gap-2 rounded-xl bg-red-700 px-3 py-2.5 text-sm font-semibold text-white hover:bg-red-800"><Download className="h-4 w-4" aria-hidden="true" /> GPX (external source)</a>}
           <a href={route.archive} className="flex items-center justify-center gap-2 rounded-xl border px-3 py-2.5 text-sm font-semibold hover:border-red-600"><Download className="h-4 w-4" aria-hidden="true" /> GPS track archive (ZIP)</a>
           <p className="text-xs leading-relaxed text-neutral-600">{route.gpx ? 'Independent GPX reconstruction, not an official file. ' : ''}External archive contents not independently verified.</p>
