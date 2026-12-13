@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { officialRoutesPath } from '@/data/official-cycling-routes';
 import { ArrowUpRight, Bike, Coffee, MapPin, Wrench } from 'lucide-react';
 import { cyclingGuidePath, guideCategories, guideCategoryPath, guidePlaces, guideRegions, type GuideCategory } from '@/data/cycling-guide';
 
@@ -25,9 +26,10 @@ export default function CyclingDirectory({ category }: { category?: GuideCategor
       </nav>
       <h1 className="text-3xl font-bold md:text-5xl">{activeCategory ? `Mallorca ${activeCategory.label}` : 'Mallorca Cycling Guide'}</h1>
       <div aria-hidden="true" className="mt-4 h-1 w-24 rounded bg-gradient-to-r from-red-500 to-yellow-400" />
-      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-700">{activeCategory?.description ?? 'Find cycling cafés, bike hire and workshops across Mallorca, from Palma and the Tramuntana to the east coast.'}</p>
+      <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-700">{activeCategory?.description ?? 'Explore official signposted cycling itineraries, cycling cafés, bike hire and workshops across Mallorca.'}</p>
       <nav aria-label="Cycling guide categories" className="mt-7 flex flex-wrap gap-2">
         <a href={cyclingGuidePath} aria-current={category ? undefined : 'page'} className={`rounded-full border px-4 py-2 text-sm font-semibold hover:border-red-500 ${category ? 'bg-white' : 'border-red-700 bg-red-700 text-white'}`}>All places</a>
+        <a href={officialRoutesPath} className="inline-flex items-center gap-2 rounded-full border bg-white px-4 py-2 text-sm font-semibold hover:border-red-500"><Bike className="h-4 w-4" aria-hidden="true" />Official Cycling Routes</a>
         {guideCategories.map((item) => {
           const Icon = icons[item.slug];
           const active = item.slug === category;

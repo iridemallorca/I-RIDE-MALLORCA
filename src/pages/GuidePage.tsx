@@ -1,4 +1,6 @@
 import CyclingDirectory from '@/components/CyclingDirectory';
+import OfficialCyclingRoutes from '@/components/OfficialCyclingRoutes';
+import { officialRoutesPath } from '@/data/official-cycling-routes';
 import CyclingGuideMenu from '@/components/CyclingGuideMenu';
 import HomepageHeader from '@/components/HomepageHeader';
 import { cyclingGuidePath, guideCategories, guideCategoryPath } from '@/data/cycling-guide';
@@ -34,6 +36,7 @@ export default function GuidePage({ path }: { path: string }) {
   const route = routeGuides.find(r => routePath(r.slug) === path);
   const product = products.find(p => productPath(p.slug) === path);
   const directoryCategory = guideCategories.find(category => guideCategoryPath(category.slug) === path);
+  if (path === officialRoutesPath) return <Shell useHomepageHeader><OfficialCyclingRoutes /></Shell>;
   if (path === cyclingGuidePath || directoryCategory) {
     return <Shell useHomepageHeader><CyclingDirectory category={directoryCategory?.slug} /></Shell>;
   }

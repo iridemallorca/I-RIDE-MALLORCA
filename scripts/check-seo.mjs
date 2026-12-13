@@ -4,8 +4,8 @@ import { resolve } from 'node:path';
 const origin = 'https://www.iridemallorca.com';
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const guidePaths = ['/cycling-guide/', '/cycling-guide/coffee-stops/', '/cycling-guide/bike-hire/', '/cycling-guide/bike-shops-repairs/'];
-assert.equal(urls.length,17,'Expected home, route/jersey hubs, six routes, three products, about and four cycling guide pages');
+const guidePaths = ['/cycling-guide/', '/cycling-guide/coffee-stops/', '/cycling-guide/bike-hire/', '/cycling-guide/bike-shops-repairs/', '/cycling-guide/official-cycling-routes/'];
+assert.equal(urls.length,18,'Expected home, route/jersey hubs, six routes, three products, about and five cycling guide pages');
 for (const path of guidePaths) assert.ok(urls.includes(origin + path), `Missing guide page ${path}`);
 const titles=new Set(), descriptions=new Set();
 for(const url of urls){
@@ -29,6 +29,10 @@ for(const url of urls){
   assert.ok((await stat(file).catch(()=>null))?.isFile(),`${path}: broken local reference ${target}`);
  }
 }
+const official=await readFile('dist/cycling-guide/official-cycling-routes/index.html','utf8');
+for(const region of ['a','c','m','p']) for(const grade of [1,2,3,4]) assert.ok(official.includes('id="'+region+grade+'"'), 'Missing official route '+region+grade);
+assert.equal((official.match(/GPS track archive \(ZIP\)/g)||[]).length,16);
+assert.equal((official.match(/GPX \(external source\)/g)||[]).length,8);
 const coll=await readFile('dist/routes/coll-de-soller/index.html','utf8');assert.ok(coll.includes('21.4 km'));assert.ok(coll.includes('Approximately 534 m'));assert.ok(coll.includes('Tomvan on Wikiloc'));assert.ok(!coll.includes('Do not use it for turn-by-turn navigation'));
 const home=await readFile('dist/index.html','utf8');for(const slug of ['sa-calobra','cap-de-formentor','puig-major','coll-de-soller','andratx-pollenca','calvia-loop'])assert.ok(home.includes(`/routes/${slug}/`));
 for(const slug of ['sunset','pink','white'])assert.ok(home.includes(`/jerseys/${slug}/`));

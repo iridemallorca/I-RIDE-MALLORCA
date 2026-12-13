@@ -1,4 +1,5 @@
 import { ChevronDown } from 'lucide-react';
+import { officialRoutesPath } from '@/data/official-cycling-routes';
 import { cyclingGuidePath, guideCategories, guideCategoryPath } from '@/data/cycling-guide';
 
 const itemClass = 'block rounded-md px-3 py-2 hover:bg-red-50 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600';
@@ -24,6 +25,7 @@ export default function CyclingGuideMenu() {
       </summary>
       <ul className="absolute inset-x-4 z-50 mt-1 sm:left-auto sm:right-0 sm:w-52 rounded-xl border bg-white p-1.5 shadow-lg">
         <li><a className={itemClass} href={cyclingGuidePath}>All cycling places</a></li>
+        <li><a className={itemClass} href={officialRoutesPath}>Official Cycling Routes</a></li>
         {guideCategories.map((category) => (
           <li key={category.slug}><a className={itemClass} href={guideCategoryPath(category.slug)}>{category.label}</a></li>
         ))}
