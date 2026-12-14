@@ -1,3 +1,4 @@
+import JerseyPromo from '@/components/JerseyPromo';
 import HomepageHeader from '@/components/HomepageHeader';
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -1039,6 +1040,7 @@ export default function IRideMallorcaPage() {
         </div>
       </section>
 
+      <div className="mx-auto max-w-6xl px-4"><JerseyPromo /></div>
       <footer className="py-8 border-t bg-white">
         <div className="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-4">
           <div className="text-sm text-neutral-600">© {new Date().getFullYear()} I Ride Mallorca — <span className="italic">More than a Ride</span></div>

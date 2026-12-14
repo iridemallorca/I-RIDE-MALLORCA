@@ -1,3 +1,4 @@
+import JerseyPromo from './JerseyPromo';
 import { mtbRoutesPath, gravelRoutesPath } from '@/data/offroad-routes';
 import { useState } from 'react';
 import OfficialNetworkMap from './OfficialNetworkMap';
@@ -25,6 +26,7 @@ export default function OfficialCyclingRoutes() {
       <a href={officialPlan} className="inline-flex items-center gap-2 rounded-xl border bg-white px-5 py-3 font-semibold hover:border-red-600">Official cycling plan <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></a>
     </div>
     <nav aria-label="Other route types" className="mt-5 flex flex-wrap gap-2"><a href={mtbRoutesPath} className="rounded-full border bg-white px-4 py-2 text-sm font-semibold hover:border-red-600">MTB Routes</a><a href={gravelRoutesPath} className="rounded-full border bg-white px-4 py-2 text-sm font-semibold hover:border-red-600">Gravel Routes</a></nav>
+    <JerseyPromo />
     <OfficialNetworkMap selection={mapSelection} onSelectionChange={setMapSelection} />
     <section className="mt-8 rounded-2xl border bg-white p-4 shadow-sm md:p-6" aria-labelledby="difficulty-ranking">
       <div className="flex flex-wrap items-center justify-between gap-3">

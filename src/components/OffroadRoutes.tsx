@@ -1,3 +1,4 @@
+import JerseyPromo from './JerseyPromo';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight, Bike, Download, Map as MapIcon, Mountain } from 'lucide-react';
 import { cyclingGuidePath } from '@/data/cycling-guide';
@@ -96,6 +97,7 @@ export default function OffroadRoutes({discipline}:{discipline:Discipline}) {
     <h1 className="text-3xl font-bold md:text-5xl">Mallorca {label}</h1><div className="mt-4 h-1 w-24 rounded bg-gradient-to-r from-red-500 to-yellow-400" />
     <p className="mt-5 max-w-3xl text-lg leading-relaxed text-neutral-700">{mtb?'Discover Mallorca beyond asphalt: coastal tracks, woodland trails and challenging mountain terrain. Compare a curated collection of tourism-published MTB itineraries.':'Explore the quiet countryside on mixed surfaces, from the former railway greenway to longer gravel adventures in the north and central Mallorca.'}</p>
     <nav aria-label="Route types" className="mt-6 flex flex-wrap gap-2">{[[officialRoutesPath,'Official Cycling Routes'],[mtbRoutesPath,'MTB Routes'],[gravelRoutesPath,'Gravel Routes']].map(([path,name])=><a key={path} href={path} aria-current={name===label?'page':undefined} className={'rounded-full border px-4 py-2 text-sm font-semibold '+(name===label?'border-red-700 bg-red-700 text-white':'bg-white hover:border-red-600')}>{name}</a>)}</nav>
+    <JerseyPromo />
     <div className="mt-8 grid gap-3 sm:grid-cols-3">
       <label className="text-sm font-semibold">Search routes<input className={inputStyle} type="search" placeholder="Search name or terrain" value={query} onChange={e=>{setQuery(e.target.value);setSelection('');}} /></label>
       <label className="text-sm font-semibold">Riding area<select className={inputStyle} value={region} onChange={e=>{setRegion(e.target.value);setSelection('');}}><option value="">All areas</option>{[...new Set(all.map(r=>r.region))].map(r=><option key={r}>{r}</option>)}</select></label>
@@ -121,6 +123,6 @@ export default function OffroadRoutes({discipline}:{discipline:Discipline}) {
       </article>)}
     </div>
     <section className="mt-8 rounded-xl border bg-amber-50 p-5 text-sm leading-relaxed text-neutral-800"><h2 className="font-bold">Before you ride</h2><p className="mt-2">This is a curated collection, not an island-wide signposted MTB network. Local routes may cross private or protected land: follow signs, check current permissions, and never cross locked gates or ride prohibited paths. In the <a className="text-red-700 underline" href="https://www.caib.es/sites/espaisnaturalsprotegits/es/parque_natural_de_la_peninsula_de_levante/">Llevant Natural Park</a>, use only permitted routes. Yield to walkers and check weather, surfaces and your equipment. Publisher distances and ascent may differ from GPS readings. GPX downloads are supplied by the original providers except Via Verde, converted from Spain by Bike’s published route coordinates.</p></section>
-    <section className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-100 bg-red-50 p-5"><div><h2 className="text-xl font-bold">Explore more of Mallorca</h2><p className="mt-1 text-sm text-neutral-700">Find your next ride and wear the memory.</p></div><a href="/routes/" className={sourceAction}>Explore our Iconic Routes <ArrowUpRight className="h-4 w-4"/></a><a href="/jerseys/" className={action}>Explore jerseys</a></section>
+    <section className="mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-red-100 bg-red-50 p-5"><div><h2 className="text-xl font-bold">Explore more of Mallorca</h2><p className="mt-1 text-sm text-neutral-700">Find your next ride and wear the memory.</p></div><a href="/routes/" className={sourceAction}>Explore our Iconic Routes <ArrowUpRight className="h-4 w-4"/></a></section>
   </>;
 }

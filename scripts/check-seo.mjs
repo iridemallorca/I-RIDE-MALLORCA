@@ -12,6 +12,7 @@ for(const url of urls){
  const path=new URL(url).pathname;
  const html=await readFile(resolve('dist','.'+path,'index.html'),'utf8');
  assert.equal((html.match(/<h1\b/g)||[]).length,1,`${path}: exactly one H1`);
+ assert.equal((html.match(/data-jersey-promo=/g)||[]).length,1,`${path}: one shared jersey promotion`);
  const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title);assert.ok(!titles.has(title));titles.add(title);
  const desc=html.match(/<meta name="description" content="([^"]+)"/ )?.[1];assert.ok(desc);assert.ok(!descriptions.has(desc));descriptions.add(desc);
  assert.ok(html.includes(`<link rel="canonical" href="${url}"`),`${path}: self canonical`);
