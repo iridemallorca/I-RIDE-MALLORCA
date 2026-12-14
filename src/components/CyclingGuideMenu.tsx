@@ -1,3 +1,4 @@
+import { mtbRoutesPath, gravelRoutesPath } from '@/data/offroad-routes';
 import { ChevronDown } from 'lucide-react';
 import { officialRoutesPath } from '@/data/official-cycling-routes';
 import { cyclingGuidePath, guideCategories, guideCategoryPath } from '@/data/cycling-guide';
@@ -26,6 +27,8 @@ export default function CyclingGuideMenu() {
       <ul className="absolute inset-x-4 z-50 mt-1 sm:left-auto sm:right-0 sm:w-52 rounded-xl border bg-white p-1.5 shadow-lg">
         <li><a className={itemClass} href={cyclingGuidePath}>All cycling places</a></li>
         <li><a className={itemClass} href={officialRoutesPath}>Official Cycling Routes</a></li>
+        <li><a className={itemClass} href={mtbRoutesPath}>MTB Routes</a></li>
+        <li><a className={itemClass} href={gravelRoutesPath}>Gravel Routes</a></li>
         {guideCategories.map((category) => (
           <li key={category.slug}><a className={itemClass} href={guideCategoryPath(category.slug)}>{category.label}</a></li>
         ))}

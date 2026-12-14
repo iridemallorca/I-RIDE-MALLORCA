@@ -4,8 +4,8 @@ import { resolve } from 'node:path';
 const origin = 'https://www.iridemallorca.com';
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
-const guidePaths = ['/cycling-guide/', '/cycling-guide/coffee-stops/', '/cycling-guide/bike-hire/', '/cycling-guide/bike-shops-repairs/', '/cycling-guide/official-cycling-routes/'];
-assert.equal(urls.length,18,'Expected home, route/jersey hubs, six routes, three products, about and five cycling guide pages');
+const guidePaths = ['/cycling-guide/', '/cycling-guide/coffee-stops/', '/cycling-guide/bike-hire/', '/cycling-guide/bike-shops-repairs/', '/cycling-guide/official-cycling-routes/', '/cycling-guide/mtb-routes/', '/cycling-guide/gravel-routes/'];
+assert.equal(urls.length,20,'Expected home, route/jersey hubs, six routes, three products, about and seven cycling guide pages');
 for (const path of guidePaths) assert.ok(urls.includes(origin + path), `Missing guide page ${path}`);
 const titles=new Set(), descriptions=new Set();
 for(const url of urls){

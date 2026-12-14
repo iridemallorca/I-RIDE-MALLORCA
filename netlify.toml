@@ -117,6 +117,24 @@
   force = true
 
 [[redirects]]
+  from = "/cycling-guide/offroad-gpx/cap-1.gpx"
+  to = "https://visitcapdepera.com/wp-content/uploads/gpx/MTB1-Font-de-sa-Cala-per-a-tots.gpx"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/offroad-gpx/sa-corballa.gpx"
+  to = "https://arta.cat/panel/aplicacions/artatravel/documents/nfnq9track-gpx.gpx"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/cycling-guide/offroad-gpx/es-calo.gpx"
+  to = "https://arta.cat/panel/aplicacions/artatravel/documents/ztx2ptrack-gpx.gpx"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/404.html"
   status = 404

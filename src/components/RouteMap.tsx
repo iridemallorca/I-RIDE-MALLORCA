@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 
 let leafletPromise: Promise<any> | undefined;
-function loadLeaflet(): Promise<any> {
+export function loadLeaflet(): Promise<any> {
   if (leafletPromise) return leafletPromise;
   leafletPromise = new Promise((resolve, reject) => {
     const css = document.createElement("link");
@@ -38,7 +38,7 @@ function loadLeaflet(): Promise<any> {
 }
 
 type Point = [number, number];
-function readSegments(xml: string): Point[][] {
+export function readSegments(xml: string): Point[][] {
   const doc = new DOMParser().parseFromString(xml, "application/xml");
   if (doc.getElementsByTagName("parsererror").length || doc.documentElement.localName !== "gpx") {
     throw new Error("Invalid GPX.");

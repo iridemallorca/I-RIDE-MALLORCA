@@ -12,6 +12,8 @@ const pages = [
  {path:'/about/',title:'About I Ride Mallorca & Our Route Information',description:'Learn about I Ride Mallorca, how GPX route distances and climbing figures are calculated, file limitations and where to find cycling jersey information.'},
  {path:cyclingGuidePath,title:'Mallorca Cycling Guide: Routes, Cafés, Bike Hire & Repairs | I Ride Mallorca',description:'Explore official signposted cycling itineraries, cycling cafés, bike hire and repair shops across Mallorca.'},
  {path:'/cycling-guide/official-cycling-routes/',title:'16 Official Mallorca Cycling Routes & GPS Tracks | I Ride Mallorca',description:'Explore all 16 signposted Mallorca cycling routes by area and difficulty, with official distances, elevation gain, network map and independent GPS track downloads.'},
+ {path:'/cycling-guide/mtb-routes/',title:'Mallorca MTB Routes & GPX Maps | I Ride Mallorca',description:'Compare Mallorca mountain biking itineraries by region, difficulty, distance and trail surface. Interactive route maps and original GPX sources.'},
+ {path:'/cycling-guide/gravel-routes/',title:'Mallorca Gravel Routes & GPX Maps | I Ride Mallorca',description:'Discover Mallorca gravel rides including Via Verde and countryside routes, with distance, elevation, maps and GPX sources.'},
  ...guideCategories.map(category=>({path:guideCategoryPath(category.slug),title:`Mallorca ${category.label} | I Ride Mallorca`,description:category.description})),
  {path:'/legal/',title:'Legal Information | I Ride Mallorca',description:'Brand owner and legal information for I Ride Mallorca.',noindex:true},
  {path:'/privacy/',title:'Privacy Notice | I Ride Mallorca',description:'How I Ride Mallorca handles personal data for website enquiries and jersey order requests.',noindex:true},
