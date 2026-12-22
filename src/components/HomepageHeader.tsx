@@ -41,7 +41,7 @@ export default function HomepageHeader({ home = false }: { home?: boolean }) {
           <div className="flex items-center gap-2">
             <nav aria-label="Main navigation" className="hidden md:flex flex-wrap items-center justify-end gap-1 text-sm">
               {NAV_ITEMS.map((it) => (
-                <a key={it.href} href={home ? it.href : `/${it.href}`} className={`px-3 py-2 rounded-md border border-transparent transition-all duration-200 ${it.hover}`}>
+                <a key={it.href} href={it.href === "#routes" ? (home ? "#routes" : "/routes/") : it.href === "#jersey" ? (home ? "#jersey" : "/jerseys/") : home ? it.href : `/${it.href}`} className={`px-3 py-2 rounded-md border border-transparent transition-all duration-200 ${it.hover}`}>
                   {it.label}
                 </a>
               ))}
