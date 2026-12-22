@@ -1,0 +1,62 @@
+export const extraRoutes = [
+  {
+    "slug": "mallorca-312-2025",
+    "name": "Mallorca 312 — 2025 Alcúdia Loop",
+    "distanceKm": 313.2,
+    "ascentM": 4724,
+    "kind": "Historic event loop",
+    "start": "Alcúdia area",
+    "finish": "Alcúdia area",
+    "difficulty": "Extremely demanding endurance ride",
+    "gpx": "/routes/gpx/mallorca-312-2025.gpx",
+    "source": "Official Mallorca 312 route",
+    "sourceUrl": "https://mallorca312.com/en/mallorca-312/",
+    "summary": "Download the 2025 Mallorca 312 road cycling GPX from the Alcúdia area: 313.2 km with approximately 4,724 m of recorded ascent. This is a historical event course, not a confirmed future edition.",
+    "tip": "Plan for an exceptionally long day with extensive climbing, food, water and a way to shorten the ride. Event-day road closures and support are not available on an independent ride. For current event dates and course details, consult the official organiser."
+  },
+  {
+    "slug": "orient-loop",
+    "name": "Orient Loop from Can Pastilla",
+    "distanceKm": 91.9,
+    "ascentM": 1496,
+    "kind": "Road cycling loop",
+    "start": "Can Pastilla",
+    "finish": "Can Pastilla",
+    "difficulty": "Challenging hilly ride",
+    "gpx": "/routes/gpx/orient-loop.gpx",
+    "source": "Mallorca Cycling Center route",
+    "sourceUrl": "https://www.mallorcacyclingcenter.com/en/route/9-orient/",
+    "summary": "Explore the Orient Loop from Can Pastilla: a 91.9 km Mallorca road cycling route via Orient with approximately 1,496 m of recorded climbing and a free GPX download.",
+    "tip": "Allow time for a hilly ride rather than treating this as a flat coastal loop. The course returns to Can Pastilla; review the GPX for the approach and return, plan refill stops and check local road conditions."
+  },
+  {
+    "slug": "4-ermitas",
+    "name": "4 Ermitas — Mallorca Hermitage Loop",
+    "distanceKm": 105.5,
+    "ascentM": 2836,
+    "kind": "Road cycling loop",
+    "start": "Central Mallorca (see GPX)",
+    "finish": "Central Mallorca (loop)",
+    "difficulty": "Demanding full-day ride",
+    "gpx": "/routes/gpx/4-ermitas.gpx",
+    "source": "Community GPX route",
+    "sourceUrl": null,
+    "summary": "Explore the 4 Ermitas cycling loop in central Mallorca: 105.5 km with approximately 2,836 m of recorded ascent. Download the community GPX and inspect the map before riding.",
+    "tip": "The recorded climbing is substantial relative to the distance, so allow significant time for the ascents and recovery. Confirm the track's start and finish, road surfaces and access to any hermitage roads before setting off."
+  },
+  {
+    "slug": "ermites-del-pla",
+    "name": "Ermites del Pla — Pla de Mallorca Loop",
+    "distanceKm": 138.7,
+    "ascentM": 1811,
+    "kind": "Road cycling loop",
+    "start": "Pla de Mallorca (see GPX)",
+    "finish": "Pla de Mallorca (loop)",
+    "difficulty": "Demanding endurance ride",
+    "gpx": "/routes/gpx/ermites-del-pla.gpx",
+    "source": "Community GPX route",
+    "sourceUrl": null,
+    "summary": "Download the Ermites del Pla cycling GPX for a 138.7 km loop around the Pla de Mallorca, with approximately 1,811 m of recorded ascent. Compare its distance and climbing with other Mallorca rides.",
+    "tip": "This is a long inland ride with significant climbing. Review the exact track, arrange water and food stops, and allow time for the return. Community tracks are not independently verified for current road conditions."
+  }
+];

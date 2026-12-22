@@ -19,7 +19,8 @@ import RouteMap from "@/components/RouteMap";
 import JerseySlideshow from "@/components/JerseySlideshow";
 
 import ROUTE_STORIES from "@/data/stories.json";
-import { routeGuides, products } from "@/data/content";
+import { extraRoutes } from '@/data/extra-routes';
+import { routeGuides, products, routePath } from "@/data/content";
 
 const LOGO = "/IRIDEMALLORCA_LOGO.jpg";
 
@@ -779,36 +780,7 @@ export default function IRideMallorcaPage() {
     { story: ROUTE_STORIES[5], name: "Calvià Loop", icon: <MapPin className="w-5 h-5" />, blurb: "Rolling coastal and inland roads through Calviá villages.", img: "/routes/calvia.webp", gpx: "/routes/gpx/calvia-loop.gpx", schematic: false },
   ];
 
-  const moreRoutes = [
-    {
-      name: "Mallorca 312 — Alcúdia Loop",
-      facts: "313.2 km · approx. +4,724 m · Alcúdia loop · 2025 event route",
-      gpx: "/routes/gpx/mallorca-312-2025.gpx",
-      source: "Official Mallorca 312 route",
-      sourceUrl: "https://mallorca312.com/en/mallorca-312/",
-    },
-    {
-      name: "Orient Loop — Can Pastilla",
-      facts: "91.9 km · approx. +1,496 m · Can Pastilla – Orient – Can Pastilla",
-      gpx: "/routes/gpx/orient-loop.gpx",
-      source: "Mallorca Cycling Center route",
-      sourceUrl: "https://www.mallorcacyclingcenter.com/en/route/9-orient/",
-    },
-    {
-      name: "4 Ermitas — Mallorca Hermitage Loop",
-      facts: "105.5 km · approx. +2,836 m · central Mallorca loop",
-      gpx: "/routes/gpx/4-ermitas.gpx",
-      source: "Community GPX route",
-      sourceUrl: null,
-    },
-    {
-      name: "Ermites del Pla — Pla de Mallorca Loop",
-      facts: "138.7 km · approx. +1,811 m · Pla de Mallorca loop",
-      gpx: "/routes/gpx/ermites-del-pla.gpx",
-      source: "Community GPX route",
-      sourceUrl: null,
-    },
-  ];
+  const moreRoutes = extraRoutes;
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-yellow-50 via-white to-red-50 text-neutral-900 selection:bg-yellow-300 selection:text-neutral-900">
@@ -888,8 +860,9 @@ export default function IRideMallorcaPage() {
         <div className="max-w-6xl mx-auto px-4">
           <h2 className="text-3xl md:text-4xl font-bold">Iconic Mallorca Cycling Routes</h2>
           <div className="mt-1 h-1 w-24 bg-gradient-to-r from-red-500 to-yellow-400 rounded"></div>
-          <p className="text-neutral-600 mt-2">Six routes. One island. Compare the routes, check the GPX details and choose your next ride.</p>
+          <p className="text-neutral-600 mt-2">Six iconic road rides plus four longer loops. Compare distance, climbing and route maps, or explore our cycling guide.</p>
 
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-red-700"><a className="underline" href="/routes/">All ten road routes &amp; free GPX downloads</a><a className="underline" href="/cycling-guide/official-cycling-routes/">16 official signposted routes</a><a className="underline" href="/cycling-guide/mtb-routes/">MTB routes</a><a className="underline" href="/cycling-guide/gravel-routes/">Gravel routes</a></div>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {routes.map((r, i) => (
               <details key={r.name} className="group self-start overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md open:ring-1 open:ring-red-200">
@@ -936,8 +909,8 @@ export default function IRideMallorcaPage() {
               {moreRoutes.map((route) => (
                 <li key={route.gpx} className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="font-semibold text-neutral-900">{route.name}</h3>
-                    <p className="mt-1 text-sm text-neutral-600">{route.facts}</p>
+                    <h3 className="font-semibold text-neutral-900"><a href={routePath(route.slug)} className="text-red-700 underline">{route.name}</a></h3>
+                    <p className="mt-1 text-sm text-neutral-600">{route.distanceKm.toFixed(1)} km · approx. +{route.ascentM.toLocaleString('en-GB')} m · {route.kind}</p>
                     {route.sourceUrl ? <a href={route.sourceUrl} target="_blank" rel="noreferrer" className="mt-2 inline-block text-xs text-neutral-500 underline underline-offset-2">Source: {route.source}</a> : <span className="mt-2 inline-block text-xs text-neutral-500">Source: {route.source}</span>}
                   </div>
                   <a href={route.gpx} download className="inline-flex shrink-0 items-center justify-center rounded-xl bg-red-600 px-4 py-2 text-sm font-semibold text-white hover:bg-red-700">Download GPX</a>

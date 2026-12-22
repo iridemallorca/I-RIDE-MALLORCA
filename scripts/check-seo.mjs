@@ -5,7 +5,8 @@ const origin = 'https://www.iridemallorca.com';
 const sitemap=await readFile('dist/sitemap.xml','utf8');
 const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const guidePaths = ['/cycling-guide/', '/cycling-guide/coffee-stops/', '/cycling-guide/bike-hire/', '/cycling-guide/bike-shops-repairs/', '/cycling-guide/official-cycling-routes/', '/cycling-guide/mtb-routes/', '/cycling-guide/gravel-routes/'];
-assert.equal(urls.length,20,'Expected home, route/jersey hubs, six routes, three products, about and seven cycling guide pages');
+assert.equal(urls.length,24,'Expected home, route/jersey hubs, ten routes, three products, about and seven cycling guide pages');
+for (const slug of ['mallorca-312-2025','orient-loop','4-ermitas','ermites-del-pla']) assert.ok(urls.includes(origin+'/routes/'+slug+'/'), 'Missing additional route '+slug);
 for (const path of guidePaths) assert.ok(urls.includes(origin + path), `Missing guide page ${path}`);
 const titles=new Set(), descriptions=new Set();
 for(const url of urls){
@@ -20,7 +21,7 @@ for(const url of urls){
  assert.ok(html.match(/<div id="root"><(?:main|div)/),`${path}: real pre-rendered content`);
  const data=JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
  assert.equal(data['@context'],'https://schema.org');
- if(path.startsWith('/routes/')&&path!=='/routes/')assert.ok(data['@graph'].some(x=>x['@type']==='Article'));
+ if(path.startsWith('/routes/')&&path!=='/routes/'){ const article=data['@graph'].find(x=>x['@type']==='Article');assert.ok(article);assert.ok(article.associatedMedia?.contentUrl.startsWith(origin+'/routes/gpx/'));assert.ok(html.includes(article.associatedMedia.contentUrl.replace(origin,''))); }
  if(path.startsWith('/jerseys/')&&path!=='/jerseys/'){
   const product=data['@graph'].find(x=>x['@type']==='Product');assert.ok(product);assert.equal(product.offers.priceCurrency,'EUR');assert.ok(html.includes(`€${product.offers.price}`));assert.ok(!product.aggregateRating,'No invented ratings');assert.ok(!product.offers.availability,'No unverified stock claims');
  }
@@ -41,11 +42,11 @@ assert.equal((official.match(/Show on map/g)||[]).length,16);
 const rankSvg=await readFile('dist/cycling-guide/difficulty-ranking.svg','utf8');
 for (const region of ['A','C','M','P']) for (const grade of [1,2,3,4]) assert.ok(rankSvg.includes('>'+region+grade+'<'), 'Ranking graphic missing '+region+grade);
 const coll=await readFile('dist/routes/coll-de-soller/index.html','utf8');assert.ok(coll.includes('21.4 km'));assert.ok(coll.includes('Approximately 534 m'));assert.ok(coll.includes('Tomvan on Wikiloc'));assert.ok(!coll.includes('Do not use it for turn-by-turn navigation'));
-const home=await readFile('dist/index.html','utf8');for(const slug of ['sa-calobra','cap-de-formentor','puig-major','coll-de-soller','andratx-pollenca','calvia-loop'])assert.ok(home.includes(`/routes/${slug}/`));
+const home=await readFile('dist/index.html','utf8');for(const slug of ['sa-calobra','cap-de-formentor','puig-major','coll-de-soller','andratx-pollenca','calvia-loop','mallorca-312-2025','orient-loop','4-ermitas','ermites-del-pla'])assert.ok(home.includes(`/routes/${slug}/`));
 for(const slug of ['sunset','pink','white'])assert.ok(home.includes(`/jerseys/${slug}/`));
 const notFound=await readFile('dist/404.html','utf8');assert.ok(notFound.includes('noindex,follow'));
 const config=await readFile('netlify.toml','utf8');assert.ok(config.includes('status = 404'));assert.ok(config.includes('/gpx-api/*'),'Existing GPX proxy preserved');
-const robots=await readFile('dist/robots.txt','utf8');assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));
+const robots=await readFile('dist/robots.txt','utf8');assert.ok(robots.includes(`Sitemap: ${origin}/sitemap.xml`));assert.ok(robots.includes('User-agent: OAI-SearchBot\nAllow: /'));
 for(const path of ['/legal/','/privacy/','/cookies/','/ordering/']){const html=await readFile(resolve('dist','.'+path,'index.html'),'utf8');assert.ok(html.includes('noindex,follow'),`${path}: legal page should not be indexed`);}
 for(const path of ['/legal/','/privacy/','/ordering/']){const html=await readFile(resolve('dist','.'+path,'index.html'),'utf8');assert.ok(html.includes('EMS International Kft.'),`${path}: brand owner missing`);}
 console.log(`SEO checks passed: ${urls.length} prerendered pages, unique metadata, structured data, internal links, images, GPX links, sitemap and 404 configuration.`);
