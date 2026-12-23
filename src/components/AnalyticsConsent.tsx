@@ -5,7 +5,7 @@ const KEY = 'irm-analytics-consent-v1';
 const LIFETIME = 180 * 24 * 60 * 60 * 1000;
 const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
 type Choice = 'accepted' | 'rejected';
-type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; [key: `ga-disable-${string}`]: boolean | undefined };
+type AnalyticsWindow = Window & { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; 'ga-disable-G-ZGL1HZWRS0'?: boolean };
 
 function readChoice(): Choice | null {
   try {
