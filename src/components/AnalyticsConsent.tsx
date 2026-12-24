@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 const ID = 'G-ZGL1HZWRS0';
-const KEY = 'irm-analytics-consent-v1';
+const KEY = 'irm-analytics-consent-v2';
 const LIFETIME = 180 * 24 * 60 * 60 * 1000;
 const denied = { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' };
 type Choice = 'accepted' | 'rejected';
@@ -14,6 +14,34 @@ function readChoice(): Choice | null {
         (saved.choice === 'accepted' || saved.choice === 'rejected')) return saved.choice;
   } catch { /* Storage is optional; fail closed. */ }
   return null;
+}
+// Only fixed event names and public catalogue slugs are accepted; no form data or identifiers.
+type BusinessEvent = 'generate_lead' | 'newsletter_signup' | 'community_engagement';
+type CommunityAction = 'chat_message' | 'ride_post' | 'route_upload';
+function analyticsEnabled() {
+  return typeof window !== 'undefined' && readChoice() === 'accepted' &&
+    ['www.iridemallorca.com', 'iridemallorca.com'].includes(location.hostname) &&
+    !!document.getElementById('irm-ga4') && !(window as AnalyticsWindow)['ga-disable-G-ZGL1HZWRS0'];
+}
+export function trackBusinessEvent(name: BusinessEvent, action?: CommunityAction) {
+  if (!analyticsEnabled()) return;
+  try {
+    (window as AnalyticsWindow).gtag?.('event', name,
+      name === 'community_engagement' && action ? { community_action: action } : {});
+  } catch { /* Analytics must never interrupt site functionality. */ }
+}
+// A request is a lead, not a purchase. Allow delivery briefly before navigation.
+export function trackOrderRequest(): Promise<void> {
+  if (!analyticsEnabled()) return Promise.resolve();
+  return new Promise(resolve => {
+    const timer = window.setTimeout(resolve, 600);
+    const done = () => { window.clearTimeout(timer); resolve(); };
+    try {
+      (window as AnalyticsWindow).gtag?.('event', 'generate_lead', {
+        lead_source: 'jersey_order_request', event_callback: done, event_timeout: 500
+      });
+    } catch { done(); }
+  });
 }
 function removeAnalyticsCookies() {
   for (const entry of document.cookie.split(';')) {
@@ -53,6 +81,8 @@ function startAnalytics() {
   script.async = true;
   script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
   document.head.appendChild(script);
+  const jersey = location.pathname.match(/^\/jerseys\/(sunset|pink|white)\/?$/)?.[1];
+  if (jersey) gtag('event', 'view_item', { items: [{ item_id: jersey, item_name: 'Mallorca Cycling Jersey - ' + jersey }] });
 }
 
 function stopAnalytics() {
@@ -113,7 +143,7 @@ export default function AnalyticsConsent() {
     <div className="mx-auto flex max-w-6xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="max-w-2xl">
         <h2 className="text-lg font-bold text-neutral-900">Analytics cookies</h2>
-        <p className="mt-1 text-sm leading-relaxed text-neutral-700">With your permission, we use Google Analytics to understand site visits and public route downloads. No advertising cookies. You can change your choice in the footer. <a className="underline" href="/cookies/">Cookie notice</a>.</p>
+        <p className="mt-1 text-sm leading-relaxed text-neutral-700">With your permission, we use Google Analytics to understand site visits, public route downloads, jersey interest and completed interactions (order requests, newsletter signups and community activity). No advertising cookies. You can change your choice in the footer. <a className="underline" href="/cookies/">Cookie notice</a>.</p>
       </div>
       <div className="flex flex-wrap gap-2 sm:shrink-0">
         <button type="button" className="rounded-lg border border-neutral-800 bg-white px-4 py-2 text-sm font-semibold text-neutral-900 hover:bg-neutral-100 focus-visible:ring-2 focus-visible:ring-red-700" onClick={() => choose('rejected')}>Reject analytics</button>
