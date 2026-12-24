@@ -1,3 +1,4 @@
+import { trackBusinessEvent, trackOrderRequest } from '@/components/AnalyticsConsent';
 import JerseyPromo from '@/components/JerseyPromo';
 import HomepageHeader from '@/components/HomepageHeader';
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -163,6 +164,7 @@ function CommunityChat() {
       setText("");
       setReplyingTo(null);
       setStatus("Message shared with the community.");
+      trackBusinessEvent("community_engagement", "chat_message");
     } catch (e: any) {
       setStatus(e?.message || "Your message could not be sent.");
     } finally {
@@ -299,6 +301,7 @@ export function OrderFormModal({ open, onClose, product }: { open: boolean; onCl
     setSubmitError("");
     try {
       await createOrder(payload, product);
+      await trackOrderRequest();
       localStorage.removeItem(LS_ORDER_DRAFT);
       window.location.assign("/order-confirmed/");
     } catch (e: any) {
@@ -528,6 +531,7 @@ function PartnerFinder() {
       };
 
       setPosts((x) => [newPost, ...x]);
+      trackBusinessEvent("community_engagement", "ride_post");
       form.reset();
       setWhenLocal("");
       setShowPicker(false);
@@ -691,6 +695,7 @@ function TrackShare() {
       };
 
       setTracks(x => [t, ...x]);
+      trackBusinessEvent("community_engagement", "route_upload");
     } catch (err: any) {
       setUploadError(err?.message || "The route could not be uploaded. Please try again.");
     } finally {
@@ -762,6 +767,7 @@ export default function IRideMallorcaPage() {
       setSubLoading(true);
       setSubStatus(null);
       const result = await subscribeEmail(subEmail.trim());
+      if (!result.alreadySubscribed) trackBusinessEvent("newsletter_signup");
       setSubStatus({ tone: "success", text: result.alreadySubscribed ? "You are already on the I Ride Mallorca list." : "Thanks — you are now on the I Ride Mallorca list." });
       setSubEmail("");
     } catch (err: any) {
