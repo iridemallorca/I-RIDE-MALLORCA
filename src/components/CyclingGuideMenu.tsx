@@ -16,7 +16,7 @@ export default function CyclingGuideMenu() {
         if (event.pointerType === 'mouse' && !event.currentTarget.querySelector('ul')?.contains(document.activeElement)) {
           event.currentTarget.open = false;
         }
-      }
+      }}
       onBlur={(event) => {
         if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) {
           event.currentTarget.open = false;
