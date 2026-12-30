@@ -2,7 +2,7 @@ export const cyclingGuidePath = '/cycling-guide/';
 
 export const guideCategories = [
   { slug: 'coffee-stops', label: 'Coffee Stops', description: 'Cycling cafés and places to refuel before, during or after a ride in Mallorca.' },
-  { slug: 'bike-hire', label: 'Bike Hire', description: 'Find road, gravel and electric bike hire in Mallorca, with local pickup and delivery options.' },
+  { slug: 'bike-hire', label: 'Bike Hire', description: 'Compare Mallorca bike hire and rental shops by area, from Palma and Playa de Palma to Port de Pollença, Alcúdia and Sóller. Find road, gravel and electric bikes.' },
   { slug: 'bike-shops-repairs', label: 'Bike Shops & Repairs', description: 'Find cycling shops, spare parts and bike workshops around Mallorca.' },
 ] as const;
 

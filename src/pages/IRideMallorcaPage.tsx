@@ -868,7 +868,7 @@ export default function IRideMallorcaPage() {
           <div className="mt-1 h-1 w-24 bg-gradient-to-r from-red-500 to-yellow-400 rounded"></div>
           <p className="text-neutral-600 mt-2">Six iconic road rides plus four longer loops. Compare distance, climbing and route maps, or explore our cycling guide.</p>
 
-          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-red-700"><a className="underline" href="/routes/">All ten road routes &amp; free GPX downloads</a><a className="underline" href="/cycling-guide/official-cycling-routes/">16 official signposted routes</a><a className="underline" href="/cycling-guide/mtb-routes/">MTB routes</a><a className="underline" href="/cycling-guide/gravel-routes/">Gravel routes</a></div>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm font-semibold text-red-700"><a className="underline" href="/routes/">All ten road routes &amp; free GPX downloads</a><a className="underline" href="/cycling-guide/official-cycling-routes/">16 official signposted routes</a><a className="underline" href="/cycling-guide/mtb-routes/">MTB routes</a><a className="underline" href="/cycling-guide/gravel-routes/">Gravel routes</a><a className="underline" href="/cycling-guide/bike-hire/">Mallorca bike hire &amp; rental</a></div>
           <div className="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {routes.map((r, i) => (
               <details key={r.name} className="group self-start overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-md open:ring-1 open:ring-red-200">
