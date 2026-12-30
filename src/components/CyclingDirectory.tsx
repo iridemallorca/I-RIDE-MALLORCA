@@ -26,9 +26,21 @@ export default function CyclingDirectory({ category }: { category?: GuideCategor
         <a className="hover:underline" href="/">Home</a> <span aria-hidden="true">/</span>{' '}
         {activeCategory ? <><a className="hover:underline" href={cyclingGuidePath}>Cycling Guide</a> <span aria-hidden="true">/</span> <span aria-current="page">{activeCategory.label}</span></> : <span aria-current="page">Cycling Guide</span>}
       </nav>
-      <h1 className="text-3xl font-bold md:text-5xl">{activeCategory ? `Mallorca ${activeCategory.label}` : 'Mallorca Cycling Guide'}</h1>
+      <h1 className="text-3xl font-bold md:text-5xl">{category === 'bike-hire' ? 'Mallorca Bike Hire & Rental' : activeCategory ? `Mallorca ${activeCategory.label}` : 'Mallorca Cycling Guide'}</h1>
       <div aria-hidden="true" className="mt-4 h-1 w-24 rounded bg-gradient-to-r from-red-500 to-yellow-400" />
       <p className="mt-5 max-w-2xl text-lg leading-relaxed text-neutral-700">{activeCategory?.description ?? 'Explore official road cycling itineraries, MTB and gravel routes, cycling cafés, bike hire and workshops across Mallorca.'}</p>
+      {category === 'bike-hire' && <section className="mt-6 max-w-4xl rounded-2xl border bg-white p-5 sm:p-6" aria-labelledby="hire-planning">
+        <h2 id="hire-planning" className="text-xl font-bold">Where to rent a bike in Mallorca</h2>
+        <p className="mt-3 leading-relaxed text-neutral-700">Choose a rental shop close to your accommodation and planned rides. This independent directory lists {places.length} hire locations across Mallorca, with provider information and links to check bikes and availability directly. We do not handle rental bookings.</p>
+        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div><h3 className="font-semibold">North coast</h3><p className="mt-1 text-sm text-neutral-700">Port de Pollença, Port d’Alcúdia and Playa de Muro are useful bases for <a className="text-red-700 underline" href="/routes/cap-de-formentor/">Cap de Formentor</a> and northern rides.</p></div>
+          <div><h3 className="font-semibold">Palma &amp; southwest</h3><p className="mt-1 text-sm text-neutral-700">Browse hire locations in Palma, Can Pastilla, Palmanova and Peguera; explore the <a className="text-red-700 underline" href="/routes/calvia-loop/">Calvià Loop</a>.</p></div>
+          <div><h3 className="font-semibold">Tramuntana &amp; inland</h3><p className="mt-1 text-sm text-neutral-700">Look for rental providers in Sóller, Port de Sóller, Alaró and Binissalem; compare <a className="text-red-700 underline" href="/routes/coll-de-soller/">Coll de Sóller</a> and <a className="text-red-700 underline" href="/routes/orient-loop/">Orient</a>.</p></div>
+          <div><h3 className="font-semibold">East &amp; southeast</h3><p className="mt-1 text-sm text-neutral-700">Find rental listings around Artà, Cala Millor, Campos and Cala d’Or, then explore our <a className="text-red-700 underline" href={gravelRoutesPath}>gravel route guide</a>.</p></div>
+        </div>
+        <h3 className="mt-5 font-semibold">What to check before booking</h3>
+        <p className="mt-1 text-sm leading-relaxed text-neutral-700">Confirm your bike size, road or gravel gearing, pedals, helmet, hire period, deposit, cancellation terms and pickup or delivery location with the provider. Compare the total hire cost and whether a repair or replacement service is available. For route planning, see the <a href="/routes/" className="text-red-700 underline">Mallorca road cycling routes and free GPX downloads</a>.</p>
+      </section>}
     <JerseyPromo />
       <nav aria-label="Cycling guide categories" className="mt-7 flex flex-wrap gap-2">
         <a href={cyclingGuidePath} aria-current={category ? undefined : 'page'} className={`rounded-full border px-4 py-2 text-sm font-semibold hover:border-red-500 ${category ? 'bg-white' : 'border-red-700 bg-red-700 text-white'}`}>All places</a>
@@ -66,7 +78,7 @@ export default function CyclingDirectory({ category }: { category?: GuideCategor
               </ul>
               <p className="mb-4 mt-3 leading-relaxed text-neutral-700">{place.description}</p>
               <div className="mt-auto flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-                <a className="inline-flex items-center gap-1 text-red-700 hover:underline" aria-label={`Details for ${place.name}`} href={place.source}>Details <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
+                <a className="inline-flex items-center gap-1 text-red-700 hover:underline" aria-label={`Details for ${place.name}`} href={place.source}>Provider details <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" /></a>
                 <a className="text-neutral-700 hover:underline" aria-label={`Map for ${place.name}`} href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${place.name} ${place.town} Mallorca`)}`}>Map</a>
               </div>
             </article>

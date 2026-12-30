@@ -1,20 +1,20 @@
 import { readFile, writeFile, mkdir, rm } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { render, routeGuides, extraRoutes, products, origin, routePath, productPath, cyclingGuidePath, guideCategories, guideCategoryPath } from '../.prerender/entry-server.js';
+import { render, routeGuides, extraRoutes, products, origin, routePath, productPath, cyclingGuidePath, guideCategories, guideCategoryPath, guidePlaces } from '../.prerender/entry-server.js';
 const template = await readFile('dist/index.html', 'utf8');
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const organization = {'@type':'Organization','@id':`${origin}/#organization`,name:'I Ride Mallorca',url:`${origin}/`,logo:`${origin}/IRIDEMALLORCA_LOGO.jpg`,sameAs:['https://www.instagram.com/iridemallorca/','https://www.facebook.com/i.ride.mallorca']};
 const website = {'@type':'WebSite','@id':`${origin}/#website`,name:'I Ride Mallorca',url:`${origin}/`,publisher:{'@id':organization['@id']},inLanguage:'en'};
 const pages = [
  {path:'/',title:'Mallorca Cycling Routes, GPX & Jerseys | I Ride Mallorca',description:'Plan your Mallorca cycling trip with free road GPX files, route maps, MTB and gravel guides, bike hire and cafés. Explore Mallorca-inspired cycling jerseys.'},
- {path:'/routes/',title:'Mallorca Cycling Routes & GPX Downloads | I Ride Mallorca',description:'Compare ten Mallorca road cycling routes including Sa Calobra, Cap de Formentor, Orient and the 2025 Mallorca 312. Download free GPX and check climbing and maps.'},
+ {path:'/routes/',title:'Mallorca Cycling Routes: 10 Road Rides & Free GPX | I Ride Mallorca',description:'Compare 10 Mallorca cycling routes by distance, elevation and route type. See Sa Calobra, Formentor, Orient and Mallorca 312 maps and free GPX downloads.'},
  {path:'/jerseys/',title:'Mallorca Cycling Jerseys: Sunset, Pink & White | I Ride Mallorca',description:'Explore the I Ride Mallorca cycling jersey collection: Sunset at €64.50, Pink and White at €87.90. See front and back images, sizing and order information.'},
  {path:'/about/',title:'About I Ride Mallorca & Our Route Information',description:'Learn about I Ride Mallorca, how GPX route distances and climbing figures are calculated, file limitations and where to find cycling jersey information.'},
  {path:cyclingGuidePath,title:'Mallorca Cycling Guide: Routes, Cafés, Bike Hire & Repairs | I Ride Mallorca',description:'Explore official signposted cycling itineraries, cycling cafés, bike hire and repair shops across Mallorca.'},
  {path:'/cycling-guide/official-cycling-routes/',title:'16 Official Mallorca Cycling Routes & GPS Tracks | I Ride Mallorca',description:'Explore all 16 signposted Mallorca cycling routes by area and difficulty, with official distances, elevation gain, network map and independent GPS track downloads.'},
  {path:'/cycling-guide/mtb-routes/',title:'Mallorca MTB Routes & GPX Maps | I Ride Mallorca',description:'Compare Mallorca mountain biking itineraries by region, difficulty, distance and trail surface. Interactive route maps and original GPX sources.'},
  {path:'/cycling-guide/gravel-routes/',title:'Mallorca Gravel Routes & GPX Maps | I Ride Mallorca',description:'Discover Mallorca gravel rides including Via Verde and countryside routes, with distance, elevation, maps and GPX sources.'},
- ...guideCategories.map(category=>({path:guideCategoryPath(category.slug),title:`Mallorca ${category.label} | I Ride Mallorca`,description:category.description})),
+ ...guideCategories.map(category=>({path:guideCategoryPath(category.slug),title:category.slug==='bike-hire'?'Mallorca Bike Hire & Rental: Road, Gravel & E-Bikes | I Ride Mallorca':`Mallorca ${category.label} | I Ride Mallorca`,description:category.description})),
  {path:'/legal/',title:'Legal Information | I Ride Mallorca',description:'Brand owner and legal information for I Ride Mallorca.',noindex:true},
  {path:'/privacy/',title:'Privacy Notice | I Ride Mallorca',description:'How I Ride Mallorca handles personal data for website enquiries and jersey order requests.',noindex:true},
  {path:'/cookies/',title:'Cookie Notice | I Ride Mallorca',description:'Cookie and local storage information for I Ride Mallorca.',noindex:true},
@@ -31,6 +31,14 @@ for (const page of pages) {
  const graph=[organization,website,{'@type':page.path==='/'?'WebPage':page.route?'WebPage':page.product?'ItemPage':page.path==='/about/'?'AboutPage':'CollectionPage','@id':`${url}#webpage`,url,name:page.title,description:page.description,inLanguage:'en',isPartOf:{'@id':website['@id']},publisher:{'@id':organization['@id']}}];
  if (page.path==='/routes/') graph.push({'@type':'ItemList',name:'Iconic Mallorca cycling routes',itemListElement:[...routeGuides,...extraRoutes].map((r,i)=>({'@type':'ListItem',position:i+1,name:r.name,url:origin+routePath(r.slug)}))});
  if (page.path==='/jerseys/') graph.push({'@type':'ItemList',name:'Mallorca cycling jerseys',itemListElement:products.map((p,i)=>({'@type':'ListItem',position:i+1,name:p.name,url:origin+productPath(p.slug)}))});
+ const directoryCategory=guideCategories.find(c=>guideCategoryPath(c.slug)===page.path);
+ if (directoryCategory || page.path===cyclingGuidePath) {
+  const members=guidePlaces.filter(place=>!directoryCategory||place.categories.includes(directoryCategory.slug));
+  const placesList={'@type':'ItemList','@id':url+'#places',name:directoryCategory?directoryCategory.label+' in Mallorca':'Cycling places in Mallorca',numberOfItems:members.length,itemListElement:members.map((place,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Place',name:place.name,description:place.description,address:{'@type':'PostalAddress',addressLocality:place.town,addressRegion:'Mallorca, Balearic Islands',addressCountry:'ES'}}}))};
+  graph.push(placesList);
+  graph[2].mainEntity={'@id':placesList['@id']};
+  graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:'Cycling Guide',item:origin+cyclingGuidePath},...(directoryCategory?[{'@type':'ListItem',position:3,name:directoryCategory.label,item:url}]:[])]});
+ }
  if (page.route || page.product) {
   const section=page.route?'routes':'jerseys',name=page.route?.name||page.product.name;
   graph.push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin+'/'},{'@type':'ListItem',position:2,name:page.route?'Cycling routes':'Cycling jerseys',item:`${origin}/${section}/`},{'@type':'ListItem',position:3,name,item:url}]});
